@@ -1,4 +1,5 @@
 Post:
+  type: object
   required:
     - tags
     - title

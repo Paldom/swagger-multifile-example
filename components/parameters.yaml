@@ -11,10 +11,7 @@ langHeader:
     - `;q=`: q-factor weights describing order of priority of values in a comma-separated list. (E.g. `en-US, en;q=0.9, fr-CH;q=0.8, fr;q=0.7, *;q=0.5`)
   schema:
     type: string
-    enum:
-      - hu-HU
-      - en-US
-    default: hu-HU
+    example: en-US, en;q=0.9, hu;q=0.8
 
 # Query params
 
@@ -25,7 +22,7 @@ sortParam:
   schema:
     type: string
   description: |
-    Sort queries with direction (`+` ascending / `-` descending) and fields.
+    Field to sort by. A `-` before the name sorts descending.
   examples:
     ascendingByDate:
         value: "createdAt"
