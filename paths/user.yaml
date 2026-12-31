@@ -1,22 +1,6 @@
-openapi: 3.0.3
-info:
-  $ref: ../defaults/info.yaml
-
-tags:
-  $ref: ../defaults/tags.yaml
-
-servers:
-  $ref: ../defaults/servers.yaml
-
-security:
-  $ref: ../defaults/security.yaml
-
-components:
-  $ref: '../components/index.yaml'
-
 paths:
   /user:
-  
+
     post:
       tags:
         - User
@@ -24,25 +8,25 @@ paths:
       description: Start user registration process.
       operationId: createUser
       parameters:
-      - $ref: '#/components/parameters/langHeader'
+      - $ref: '../components/parameters.yaml#/langHeader'
       requestBody:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UserRegistration'
+              $ref: '../components/schemas/User.yaml#/UserRegistration'
         required: true
       responses:
-        201:
+        '201':
           description: Successful pre-registration
           content: {}
-        409:
-          $ref: '#/components/responses/Conflict'
-        422:
-          $ref: '#/components/responses/InvalidValue'
-        429:
-          $ref: '#/components/responses/TooMany'
+        '409':
+          $ref: '../components/responses.yaml#/Conflict'
+        '422':
+          $ref: '../components/responses.yaml#/InvalidValue'
+        '429':
+          $ref: '../components/responses.yaml#/TooMany'
         default:
-          $ref: '#/components/responses/Unexpected'   
+          $ref: '../components/responses.yaml#/Unexpected'
 
   /user/{userId}/verify/{verificationKey}:
 
@@ -53,21 +37,21 @@ paths:
       description: User e-mail verification.
       operationId: verifyUser
       parameters:
-      - $ref: '#/components/parameters/langHeader'
-      - $ref: '#/components/parameters/userId'
+      - $ref: '../components/parameters.yaml#/langHeader'
+      - $ref: '../components/parameters.yaml#/userId'
       - name: verificationKey
         in: path
         required: true
         schema:
           type: string
       responses:
-        200:
+        '200':
           description: Successful verification
           content: {}
-        422:
-          $ref: '#/components/responses/InvalidValue'
+        '422':
+          $ref: '../components/responses.yaml#/InvalidValue'
         default:
-          $ref: '#/components/responses/Unexpected'   
+          $ref: '../components/responses.yaml#/Unexpected'
 
   /user/forgot:
     post:
@@ -77,7 +61,7 @@ paths:
       description: Initiate a password reset flow.
       operationId: forgotPassword
       parameters:
-      - $ref: '#/components/parameters/langHeader'
+      - $ref: '../components/parameters.yaml#/langHeader'
       requestBody:
         content:
           application/json:
@@ -88,13 +72,13 @@ paths:
                   type: string
         required: true
       responses:
-        200:
+        '200':
           description: Successful password change request
           content: {}
-        429:
-          $ref: '#/components/responses/TooMany'
+        '429':
+          $ref: '../components/responses.yaml#/TooMany'
         default:
-          $ref: '#/components/responses/Unexpected'   
+          $ref: '../components/responses.yaml#/Unexpected'
 
 
   /user/{userId}/reset/{resetKey}:
@@ -105,8 +89,8 @@ paths:
       description: Create new password with reset key.
       operationId: resetPassword
       parameters:
-      - $ref: '#/components/parameters/langHeader'
-      - $ref: '#/components/parameters/userId'
+      - $ref: '../components/parameters.yaml#/langHeader'
+      - $ref: '../components/parameters.yaml#/userId'
       - name: resetKey
         in: path
         required: true
@@ -123,15 +107,15 @@ paths:
                   type: string
         required: true
       responses:
-        200:
+        '200':
           description: Successful password change
           content: {}
-        429:
-          $ref: '#/components/responses/TooMany'
-        422:
-          $ref: '#/components/responses/InvalidValue'
+        '429':
+          $ref: '../components/responses.yaml#/TooMany'
+        '422':
+          $ref: '../components/responses.yaml#/InvalidValue'
         default:
-          $ref: '#/components/responses/Unexpected'   
+          $ref: '../components/responses.yaml#/Unexpected'
 
   /user/auth/login:
     post:
@@ -141,20 +125,20 @@ paths:
       description: Login with credentials passed with basic auth.
       operationId: login
       parameters:
-      - $ref: '#/components/parameters/langHeader'
+      - $ref: '../components/parameters.yaml#/langHeader'
       responses:
-        200:
+        '200':
           description: Successful login, access token
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Token'
-        422:
-          $ref: '#/components/responses/InvalidValue'
-        429:
-          $ref: '#/components/responses/TooMany'
+                $ref: '../components/schemas/User.yaml#/Token'
+        '422':
+          $ref: '../components/responses.yaml#/InvalidValue'
+        '429':
+          $ref: '../components/responses.yaml#/TooMany'
         default:
-          $ref: '#/components/responses/Unexpected'   
+          $ref: '../components/responses.yaml#/Unexpected'
       security:
       - BasicAuth: []
 
@@ -166,7 +150,7 @@ paths:
       description: "Login with Google, \nMore details: https://developers.google.com/identity/sign-in/web/backend-auth"
       operationId: loginGoogle
       parameters:
-      - $ref: '#/components/parameters/langHeader'
+      - $ref: '../components/parameters.yaml#/langHeader'
       requestBody:
         content:
           application/json:
@@ -177,16 +161,16 @@ paths:
                   type: string
         required: true
       responses:
-        200:
+        '200':
           description: Successful login, access token
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Token'
-        401:
-          $ref: '#/components/responses/Unauthorized'
+                $ref: '../components/schemas/User.yaml#/Token'
+        '401':
+          $ref: '../components/responses.yaml#/Unauthorized'
         default:
-          $ref: '#/components/responses/Unexpected'   
+          $ref: '../components/responses.yaml#/Unexpected'
 
   /user/auth/facebook:
     post:
@@ -196,7 +180,7 @@ paths:
       description: "Login with Facebook, \nMore details: https://developers.facebook.com/docs/facebook-login/access-tokens/\n"
       operationId: loginFacebook
       parameters:
-      - $ref: '#/components/parameters/langHeader'
+      - $ref: '../components/parameters.yaml#/langHeader'
       requestBody:
         content:
           application/json:
@@ -209,21 +193,21 @@ paths:
                   type: string
         required: true
       responses:
-        200:
+        '200':
           description: Successful login, access token
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Token'
-        401:
-          $ref: '#/components/responses/Unauthorized'
+                $ref: '../components/schemas/User.yaml#/Token'
+        '401':
+          $ref: '../components/responses.yaml#/Unauthorized'
         default:
-          $ref: '#/components/responses/Unexpected'   
+          $ref: '../components/responses.yaml#/Unexpected'
 
   /user/{userId}:
     parameters:
-      - $ref: '#/components/parameters/langHeader'
-      - $ref: '#/components/parameters/userId'
+      - $ref: '../components/parameters.yaml#/langHeader'
+      - $ref: '../components/parameters.yaml#/userId'
 
     get:
       tags:
@@ -232,16 +216,16 @@ paths:
       description: Get user & basic settings info
       operationId: getUser
       responses:
-        200:
+        '200':
           description: UserDetailed object
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UserDetailed'
-        401:
-          $ref: '#/components/responses/Unauthorized'
+                $ref: '../components/schemas/User.yaml#/UserDetailed'
+        '401':
+          $ref: '../components/responses.yaml#/Unauthorized'
         default:
-          $ref: '#/components/responses/Unexpected'   
+          $ref: '../components/responses.yaml#/Unexpected'
       security:
       - BearerAuth: []
 
@@ -250,24 +234,24 @@ paths:
         - User
       summary: Update user details
       description: Change user basic settings (not the secure parts)
-      operationId: upadateUser
+      operationId: updateUser
       requestBody:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UserDetailed'
+              $ref: '../components/schemas/User.yaml#/UserDetailed'
         required: true
       responses:
-        200:
+        '200':
           description: UserDetailed object
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UserDetailed'
-        401:
-          $ref: '#/components/responses/Unauthorized'
+                $ref: '../components/schemas/User.yaml#/UserDetailed'
+        '401':
+          $ref: '../components/responses.yaml#/Unauthorized'
         default:
-          $ref: '#/components/responses/Unexpected' 
+          $ref: '../components/responses.yaml#/Unexpected'
       security:
       - BearerAuth: []
 
@@ -277,27 +261,27 @@ paths:
         - User
       summary: Update secure user details
       description: Change user secure settings (e.g. change password)
-      operationId: upadateUserSecure
+      operationId: updateUserSecure
       parameters:
-      - $ref: '#/components/parameters/langHeader'
-      - $ref: '#/components/parameters/userId'
+      - $ref: '../components/parameters.yaml#/langHeader'
+      - $ref: '../components/parameters.yaml#/userId'
       requestBody:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UserDetailed'
+              $ref: '../components/schemas/User.yaml#/UserDetailed'
         required: true
       responses:
-        200:
+        '200':
           description: UserDetailed object
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UserDetailed'
-        401:
-          $ref: '#/components/responses/Unauthorized'
+                $ref: '../components/schemas/User.yaml#/UserDetailed'
+        '401':
+          $ref: '../components/responses.yaml#/Unauthorized'
         default:
-          $ref: '#/components/responses/Unexpected' 
+          $ref: '../components/responses.yaml#/Unexpected'
       security:
       - BasicAuth: []
 
@@ -309,42 +293,42 @@ paths:
       description: Logout current user
       operationId: logout
       parameters:
-      - $ref: '#/components/parameters/langHeader'
+      - $ref: '../components/parameters.yaml#/langHeader'
       responses:
-        200:
+        '200':
           description: Successful logout
           content: {}
-        401:
-          $ref: '#/components/responses/Unauthorized'
+        '401':
+          $ref: '../components/responses.yaml#/Unauthorized'
         default:
-          $ref: '#/components/responses/Unexpected' 
+          $ref: '../components/responses.yaml#/Unexpected'
       security:
       - BearerAuth: []
 
 
   /user/{userId}/device:
     parameters:
-      - $ref: '#/components/parameters/langHeader'
-      - $ref: '#/components/parameters/userId'
+      - $ref: '../components/parameters.yaml#/langHeader'
+      - $ref: '../components/parameters.yaml#/userId'
 
     post:
       tags:
         - User
       summary: Register user's device
       description: Register new device token for push notification
+      operationId: registerDevice
       requestBody:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Device'
+              $ref: '../components/schemas/User.yaml#/Device'
         required: true
       responses:
-        201:
+        '201':
           description: Device created
-        401:
-          $ref: '#/components/responses/Unauthorized'
+        '401':
+          $ref: '../components/responses.yaml#/Unauthorized'
         default:
-          $ref: '#/components/responses/Unexpected'
+          $ref: '../components/responses.yaml#/Unexpected'
       security:
       - BearerAuth: []
-    

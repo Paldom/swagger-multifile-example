@@ -9,7 +9,7 @@ Config:
       properties:
         recommended:
           type: boolean
-          description: false if upgrade recommended
+          description: true if upgrade recommended
         force:
           type: boolean
           description: true if upgrade mandatory

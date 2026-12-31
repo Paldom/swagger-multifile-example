@@ -1,6 +1,6 @@
 Health:
   required:
-  - generatedAt
+  - timestamp
   - uptime
   - connections
   type: object
@@ -22,7 +22,7 @@ HealthConnection:
   - timestamp
   - success
   - duration
-  - message
+  - status
   type: object
   properties:
     timestamp:
@@ -30,7 +30,7 @@ HealthConnection:
       format: date-time
     success:
       type: boolean
-      description: true if connection check succeed 
+      description: true if connection check succeeded
     duration:
       type: number
       description: Connection test duration in milliseconds

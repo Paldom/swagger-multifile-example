@@ -1,22 +1,6 @@
-openapi: 3.0.3
-info:
-  $ref: ../defaults/info.yaml
-
-tags:
-  $ref: ../defaults/tags.yaml
-
-servers:
-  $ref: ../defaults/servers.yaml
-
-security:
-  $ref: ../defaults/security.yaml
-
-components:
-  $ref: '../components/index.yaml'
-
 paths:
   /config:
-  
+
     get:
       tags:
         - Config
@@ -24,7 +8,7 @@ paths:
       description: Get basic configurations, also check for updates on mobile clients.
       operationId: getConfig
       parameters:
-        - $ref: '#/components/parameters/langHeader'
+        - $ref: '../components/parameters.yaml#/langHeader'
         - in: query
           name: version
           description: Version of the web or mobile client.
@@ -42,12 +26,12 @@ paths:
               - Android
           required: true
       responses:
-        200:
+        '200':
           description: Successful operation
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Config'
+                $ref: '../components/schemas/Config.yaml#/Config'
               examples:
                 versionValid:
                   value:
@@ -62,7 +46,7 @@ paths:
                   value:
                     version: 1.0.0
                     update:
-                      recommended: false
+                      recommended: true
                       force: false
                       link: "https://example.com/download"
                     config: {}
@@ -71,11 +55,10 @@ paths:
                   value:
                     version: 1.0.0
                     update:
-                      recommended: false
-                      force: false
+                      recommended: true
+                      force: true
                       link: "https://example.com/download"
                     config: {}
                   summary: Update is mandatory on iOS.
         default:
-          $ref: '#/components/responses/Unexpected'   
-
+          $ref: '../components/responses.yaml#/Unexpected'

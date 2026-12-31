@@ -31,7 +31,7 @@ sortParam:
         value: "createdAt"
         summary: Sort ascending by `field createdAt`
     descendingByDate:
-        value: "createdAt"
+        value: "-createdAt"
         summary: Sort descending by `field createdAt`
 
 fieldsParam:
@@ -51,15 +51,15 @@ fieldsParam:
         summary: Get only first and last name.
     exclude:
         value: ["-createdAt"]
-        summary: Exclude creation date from response. 
-    
+        summary: Exclude creation date from response.
+
 searchParam:
   in: query
   name: q
   required: false
   schema:
     type: string
-  description: Free text search. 
+  description: Free text search.
 
 filterParam:
   in: query
@@ -68,25 +68,29 @@ filterParam:
   explode: true
   style: deepObject
   schema:
-    type: string
+    type: object
+    additionalProperties:
+      type: string
+    example:
+      lt: "2020-06-10"
   description: |
     Filter result collection by values of specific fields.
     Generic name `field` is used in this definition, but it can be substituted with any field of the result schema.
     Common operators for all field types (boolean, string, date, numeric):
-    - `.ne` - not equals
-    - `.eq` - equals
+    - `ne` - not equals
+    - `eq` - equals
     Numeric, date and string only operators:
-    - `.gt`- greater ( > )
-    - `.gte` - greater than (>=)
-    - `.lt` - less (<)
-    - `.lte` - less than (<=)
+    - `gt` - greater than (>)
+    - `gte` - greater than or equal (>=)
+    - `lt` - less than (<)
+    - `lte` - less than or equal (<=)
     String only operators:
     - `regex` - match regex expression
-    - `.cs` - contains substring
-    - `.ncs` - does not contain substring
-    - `.nregex` - does not match regular expression
+    - `cs` - contains substring
+    - `ncs` - does not contain substring
+    - `nregex` - does not match regular expression
     E.g. `?createdAt[lt]=2020-06-10&updatedAt[lt]=2020-06-12`
-    
+
 offsetParam:
   in: query
   name: offset

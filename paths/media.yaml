@@ -1,34 +1,19 @@
-openapi: 3.0.3
-info:
-  $ref: ../defaults/info.yaml
-
-tags:
-  $ref: ../defaults/tags.yaml
-
-servers:
-  $ref: ../defaults/servers.yaml
-
-security:
-  $ref: ../defaults/security.yaml
-
-components:
-  $ref: '../components/index.yaml' 
-
 paths:
 
   /{size}/smart/{imageUrl}:
     servers:
       - url: https://imgproxy.example.com
         description: Host of image proxy
-  
+
     get:
       tags:
         - Media
       summary: Image proxy
-      description: | 
+      description: |
         Image proxy service (like imgproxy, Thumbor etc.).
         Provides on-demand crop, resizing and flipping of images and caching of them.
         Check docs of service for detailed documentation.
+      operationId: getProxiedImage
       parameters:
         - in: path
           name: size
@@ -45,7 +30,7 @@ paths:
             example: "example.com/api/v1/media/image.jpg"
           required: true
       responses:
-        200:
+        '200':
           description: Successful operation
           content:
             image/jpeg:
@@ -56,16 +41,16 @@ paths:
               schema:
                 type: string
                 format: binary
-        401:
-          $ref: '#/components/responses/Unauthorized' 
-        404:
-          $ref: '#/components/responses/NotFound'  
+        '401':
+          $ref: '../components/responses.yaml#/Unauthorized'
+        '404':
+          $ref: '../components/responses.yaml#/NotFound'
         default:
-          $ref: '#/components/responses/Unexpected'   
+          $ref: '../components/responses.yaml#/Unexpected'
 
 
   /media/{image}:
-  
+
     get:
       tags:
         - Media
@@ -73,7 +58,7 @@ paths:
       description: Get raw image from media service
       operationId: getImage
       parameters:
-        - $ref: '#/components/parameters/langHeader'
+        - $ref: '../components/parameters.yaml#/langHeader'
         - in: path
           name: image
           description: filename
@@ -81,7 +66,7 @@ paths:
             type: string
           required: true
       responses:
-        200:
+        '200':
           description: Successful operation
           content:
             image/jpeg:
@@ -92,10 +77,9 @@ paths:
               schema:
                 type: string
                 format: binary
-        401:
-          $ref: '#/components/responses/Unauthorized' 
-        404:
-          $ref: '#/components/responses/NotFound'  
+        '401':
+          $ref: '../components/responses.yaml#/Unauthorized'
+        '404':
+          $ref: '../components/responses.yaml#/NotFound'
         default:
-          $ref: '#/components/responses/Unexpected' 
-
+          $ref: '../components/responses.yaml#/Unexpected'

@@ -1,8 +1,8 @@
 Comment:
   required:
-  - comment
+  - message
   - postId
-  - user
+  - username
   type: object
   properties:
     id:
