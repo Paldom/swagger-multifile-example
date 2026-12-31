@@ -45,6 +45,7 @@ Token:
     type: string
 
 Device:
+  type: object
   properties:
     id:
       $ref: "./defaults.yaml#/id"

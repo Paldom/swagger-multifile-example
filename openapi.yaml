@@ -1,18 +1,49 @@
 openapi: 3.0.3
 info:
-  $ref: ./defaults/info.yaml
+  version: 1.0.0
+  title: Multi-file swagger REST API specification
+  description: |-
+    Example OpenAPI 3.0 (OAS 3.0) specification for a blog service.
 
 tags:
-  $ref: ./defaults/tags.yaml
+  - name: Config
+    description: "Configuration data, version check and other initial endpoints"
+  - name: User
+    description: "User related services (authentication, settings, device management, etc.). Auth can be exchanged with Firebase Auth or SSO services."
+  - name: Blog
+    description: "Blog related endpoints, posts and comments"
+  - name: Media
+    description: "Media service, providing all media resources"
+  - name: Health
+    description: "Health check information related endpoints"
 
 servers:
-  $ref: ./defaults/servers.yaml
+  - url: '{protocol}://{environment}.example.com/api/v1'
+    variables:
+      protocol:
+        default: https
+        enum:
+          - http
+          - https
+      environment:
+        default: api    # Production server
+        enum:
+          - api         # Production server
+          - api.dev     # Development server
+          - api.staging # Staging server
+          - api.test    # Test server
 
 security:
-  $ref: ./defaults/security.yaml
+  - ApiKey: []
 
 components:
-  $ref: './components/index.yaml'
+  securitySchemes:
+    BasicAuth:
+      $ref: './components/securitySchemes.yaml#/BasicAuth'
+    BearerAuth:
+      $ref: './components/securitySchemes.yaml#/BearerAuth'
+    ApiKey:
+      $ref: './components/securitySchemes.yaml#/ApiKey'
 
 paths:
   /config:

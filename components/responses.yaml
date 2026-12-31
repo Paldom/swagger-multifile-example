@@ -1,6 +1,6 @@
 # Error responses
 
-# 400
+# default
 Unexpected:
   description: Generic error
   content:
@@ -10,12 +10,12 @@ Unexpected:
       examples:
         E1000:
           value:
-            code: 1000
+            code: "1000"
             message: Dummy custom error code 1000
         E1001:
           value:
-            code: 1001
-            message: Dummy custom error code 1001 
+            code: "1001"
+            message: Dummy custom error code 1001
 
 # 401
 Unauthorized:
@@ -27,7 +27,7 @@ Unauthorized:
 
 # 403
 Forbidden:
-  description: Unauthorized
+  description: Forbidden
   content:
     application/json:
       schema:
@@ -49,15 +49,6 @@ Conflict:
       schema:
         $ref: './schemas/Error.yaml#/Error'
 
-# 410
-Gone:
-  description: Gone (e.g. end point is no longer available)
-  content:
-    application/json:
-      schema:
-        $ref: './schemas/Error.yaml#/Error'
-
-
 # 422
 InvalidValue:
   description: Invalid value
@@ -73,28 +64,3 @@ TooMany:
     application/json:
       schema:
         $ref: './schemas/Error.yaml#/Error'
-
-# 500
-InternalError:
-  description: Internal server error
-  content:
-    application/json:
-      schema:
-        $ref: './schemas/Error.yaml#/Error'
-
-# 501
-NotImplemented:
-  description: Not Implemented
-  content:
-    application/json:
-      schema:
-        $ref: './schemas/Error.yaml#/Error'
-
-# 503
-ServiceUnavailable:
-  description: Service Unavailable
-  content:
-    application/json:
-      schema:
-        $ref: './schemas/Error.yaml#/Error'
-  

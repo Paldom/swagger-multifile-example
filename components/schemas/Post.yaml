@@ -1,4 +1,5 @@
 Post:
+  type: object
   required:
     - tags
     - title
@@ -6,11 +7,11 @@ Post:
   properties:
     id:
       $ref: "./defaults.yaml#/id"
-    images: 
+    images:
       type: array
       items:
         $ref: "./defaults.yaml#/image"
-    tags: 
+    tags:
       type: array
       items:
         type: string
@@ -18,7 +19,7 @@ Post:
       type: string
       minLength: 3
       maxLength: 150
-    intro: 
+    intro:
       type: string
       maxLength: 500
 
@@ -33,6 +34,6 @@ PostDetailed:
       updatedAt:
         type: string
         format: date-time
-      content: 
+      content:
         type: string
         maxLength: 15000

@@ -1,24 +1,8 @@
-openapi: 3.0.3
-info:
-  $ref: ../defaults/info.yaml
-
-tags:
-  $ref: ../defaults/tags.yaml
-
-servers:
-  $ref: ../defaults/servers.yaml
-
-security:
-  $ref: ../defaults/security.yaml
-
-components:
-  $ref: '../components/index.yaml'
-
 paths:
   /blog/post:
 
     parameters:
-      - $ref: '#/components/parameters/langHeader'
+      - $ref: '../components/parameters.yaml#/langHeader'
 
     get:
       tags:
@@ -27,25 +11,24 @@ paths:
       description: Get posts list with filtering and pagination
       operationId: getPosts
       parameters:
-      - $ref: '#/components/parameters/langHeader'
-      - $ref: '#/components/parameters/searchParam'
-      - $ref: '#/components/parameters/sortParam'
-      - $ref: '#/components/parameters/fieldsParam'
-      - $ref: '#/components/parameters/filterParam'
-      - $ref: '#/components/parameters/offsetParam'
-      - $ref: '#/components/parameters/limitParam'
+      - $ref: '../components/parameters.yaml#/searchParam'
+      - $ref: '../components/parameters.yaml#/sortParam'
+      - $ref: '../components/parameters.yaml#/fieldsParam'
+      - $ref: '../components/parameters.yaml#/filterParam'
+      - $ref: '../components/parameters.yaml#/offsetParam'
+      - $ref: '../components/parameters.yaml#/limitParam'
       responses:
-        200:
+        '200':
           description: Post objects
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/Post"
+                  $ref: '../components/schemas/Post.yaml#/Post'
         default:
-          $ref: '#/components/responses/Unexpected'   
-            
+          $ref: '../components/responses.yaml#/Unexpected'
+
     post:
       tags:
         - Blog
@@ -61,35 +44,35 @@ paths:
               type: object
               properties:
                 post:
-                  $ref: '#/components/schemas/PostDetailed'
+                  $ref: '../components/schemas/Post.yaml#/PostDetailed'
                 filename:
                   type: array
                   items:
                     type: string
                     format: binary
             encoding:
-              filename: 
+              filename:
                 contentType: image/png, image/jpeg
       responses:
-        201:
+        '201':
           description: Created post object
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PostDetailed"
-        401:
-          $ref: '#/components/responses/Unauthorized'
-        403:
-          $ref: '#/components/responses/Forbidden'
+                $ref: '../components/schemas/Post.yaml#/PostDetailed'
+        '401':
+          $ref: '../components/responses.yaml#/Unauthorized'
+        '403':
+          $ref: '../components/responses.yaml#/Forbidden'
         default:
-          $ref: '#/components/responses/Unexpected' 
+          $ref: '../components/responses.yaml#/Unexpected'
       security:
         - BearerAuth: []
-        
+
   /blog/post/{postId}:
     parameters:
-      - $ref: '#/components/parameters/langHeader'
-      - $ref: '#/components/parameters/postId'
+      - $ref: '../components/parameters.yaml#/langHeader'
+      - $ref: '../components/parameters.yaml#/postId'
 
     get:
       tags:
@@ -98,14 +81,14 @@ paths:
       description: Get one post from blog
       operationId: getPost
       responses:
-        200:
+        '200':
           description: Post object
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PostDetailed"
+                $ref: '../components/schemas/Post.yaml#/PostDetailed'
         default:
-          $ref: '#/components/responses/Unexpected' 
+          $ref: '../components/responses.yaml#/Unexpected'
     put:
       tags:
         - Blog
@@ -118,25 +101,25 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PostDetailed'
+              $ref: '../components/schemas/Post.yaml#/PostDetailed'
       responses:
-        200:
+        '200':
           description: Post object
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PostDetailed'
-        401:
-          $ref: '#/components/responses/Unauthorized'
-        403:
-          $ref: '#/components/responses/Forbidden'
-        404:
-          $ref: '#/components/responses/NotFound'
+                $ref: '../components/schemas/Post.yaml#/PostDetailed'
+        '401':
+          $ref: '../components/responses.yaml#/Unauthorized'
+        '403':
+          $ref: '../components/responses.yaml#/Forbidden'
+        '404':
+          $ref: '../components/responses.yaml#/NotFound'
         default:
-          $ref: '#/components/responses/Unexpected' 
+          $ref: '../components/responses.yaml#/Unexpected'
       security:
         - BearerAuth: []
-        
+
     delete:
       tags:
         - Blog
@@ -144,23 +127,23 @@ paths:
       description: Remove post from blog
       operationId: deletePost
       responses:
-        204:
+        '204':
           description: Removed
-        401:
-          $ref: '#/components/responses/Unauthorized'
-        403:
-          $ref: '#/components/responses/Forbidden'
-        404:
-          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '../components/responses.yaml#/Unauthorized'
+        '403':
+          $ref: '../components/responses.yaml#/Forbidden'
+        '404':
+          $ref: '../components/responses.yaml#/NotFound'
         default:
-          $ref: '#/components/responses/Unexpected' 
+          $ref: '../components/responses.yaml#/Unexpected'
       security:
         - BearerAuth: []
 
   /blog/post/{postId}/comment:
     parameters:
-      - $ref: '#/components/parameters/langHeader'
-      - $ref: '#/components/parameters/postId'
+      - $ref: '../components/parameters.yaml#/langHeader'
+      - $ref: '../components/parameters.yaml#/postId'
 
     get:
       tags:
@@ -169,25 +152,25 @@ paths:
       description: Get list of comments that belongs to a post
       operationId: getComments
       parameters:
-        - $ref: '#/components/parameters/searchParam'
-        - $ref: '#/components/parameters/sortParam'
-        - $ref: '#/components/parameters/fieldsParam'
-        - $ref: '#/components/parameters/filterParam'
-        - $ref: '#/components/parameters/offsetParam'
-        - $ref: '#/components/parameters/limitParam'
+        - $ref: '../components/parameters.yaml#/searchParam'
+        - $ref: '../components/parameters.yaml#/sortParam'
+        - $ref: '../components/parameters.yaml#/fieldsParam'
+        - $ref: '../components/parameters.yaml#/filterParam'
+        - $ref: '../components/parameters.yaml#/offsetParam'
+        - $ref: '../components/parameters.yaml#/limitParam'
       responses:
-        200:
+        '200':
           description: Comment objects
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Comment'
-        401:
-          $ref: '#/components/responses/Unauthorized'
+                  $ref: '../components/schemas/Comment.yaml#/Comment'
+        '401':
+          $ref: '../components/responses.yaml#/Unauthorized'
         default:
-          $ref: '#/components/responses/Unexpected' 
+          $ref: '../components/responses.yaml#/Unexpected'
       security:
       - BearerAuth: []
 
@@ -201,23 +184,23 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Comment'
+              $ref: '../components/schemas/Comment.yaml#/Comment'
         required: true
       responses:
-        201:
+        '201':
           description: Created comment object
-        401:
-          $ref: '#/components/responses/Unauthorized'
+        '401':
+          $ref: '../components/responses.yaml#/Unauthorized'
         default:
-          $ref: '#/components/responses/Unexpected' 
+          $ref: '../components/responses.yaml#/Unexpected'
       security:
       - BearerAuth: []
 
   /blog/post/{postId}/comment/{commentId}:
     parameters:
-      - $ref: '#/components/parameters/langHeader'
-      - $ref: '#/components/parameters/postId'
-      - $ref: '#/components/parameters/commentId'
+      - $ref: '../components/parameters.yaml#/langHeader'
+      - $ref: '../components/parameters.yaml#/postId'
+      - $ref: '../components/parameters.yaml#/commentId'
 
     put:
       tags:
@@ -229,21 +212,21 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Comment'
+              $ref: '../components/schemas/Comment.yaml#/Comment'
         required: true
       responses:
-        200:
+        '200':
           description: Comment object
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Comment'
-        401:
-          $ref: '#/components/responses/Unauthorized'
-        404:
-          $ref: '#/components/responses/NotFound'
+                $ref: '../components/schemas/Comment.yaml#/Comment'
+        '401':
+          $ref: '../components/responses.yaml#/Unauthorized'
+        '404':
+          $ref: '../components/responses.yaml#/NotFound'
         default:
-          $ref: '#/components/responses/Unexpected' 
+          $ref: '../components/responses.yaml#/Unexpected'
       security:
       - BearerAuth: []
 
@@ -254,14 +237,14 @@ paths:
       description: Remove a specific comment
       operationId: deleteComment
       responses:
-        204:
+        '204':
           description: Removed
           content: {}
-        401:
-          $ref: '#/components/responses/Unauthorized'
-        404:
-          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '../components/responses.yaml#/Unauthorized'
+        '404':
+          $ref: '../components/responses.yaml#/NotFound'
         default:
-          $ref: '#/components/responses/Unexpected' 
+          $ref: '../components/responses.yaml#/Unexpected'
       security:
       - BearerAuth: []

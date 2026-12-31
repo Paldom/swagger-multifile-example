@@ -13,7 +13,7 @@ link:
 platform:
   type: string
   description: Device platform
-  enum: 
+  enum:
     - Web
     - Android
     - iOS
