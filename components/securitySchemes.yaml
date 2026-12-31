@@ -9,7 +9,7 @@ BearerAuth:
   bearerFormat: JWT
 
 ApiKey:
-  description: API key for all endpoints
+  description: API key, the default for endpoints without their own security
   type: apiKey
   in: header
   name: X-API-Key

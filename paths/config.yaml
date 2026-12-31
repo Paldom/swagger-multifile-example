@@ -19,11 +19,7 @@ paths:
           name: platform
           description: Client platform.
           schema:
-            type: string
-            enum:
-              - Web
-              - iOS
-              - Android
+            $ref: '../components/schemas/defaults.yaml#/platform'
           required: true
       responses:
         '200':

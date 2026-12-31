@@ -5,4 +5,5 @@ rules:
   no-required-schema-properties-undefined: error
   no-invalid-media-type-examples: error
   operation-4xx-response: off
+  info-license: off
   no-server-example.com: off

@@ -1,6 +1,6 @@
 # Error responses
 
-# 400
+# default
 Unexpected:
   description: Generic error
   content:

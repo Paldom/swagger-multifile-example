@@ -22,7 +22,7 @@ schema:
   $ref: '../components/schemas/Post.yaml#/Post'
 ```
 
-OpenAPI allows `$ref` only in certain places. `info`, `servers`, `tags`, `security` and whole groups such as `components/schemas` are not among them, so they are written out here. The `spec-strict-refs` rule in `redocly.yaml` checks this.
+OpenAPI allows `$ref` only in certain places. `info`, `servers`, `tags`, `security` and whole groups such as `components/schemas` are not among them. The `spec-strict-refs` rule in `redocly.yaml` checks this.
 
 [More about the OpenAPI Specification](https://spec.openapis.org/oas/v3.0.4.html)
 
@@ -46,13 +46,11 @@ Consider these topics before you use this project as the base of a production AP
 - [ ] Versioning in this project is managed in base path (e.g. `/api/v1`), but there are alternatives, like header (e.g. `Accept: application/vnd.example.v1+json`) custom header (e.g. `Api-Version: 1` or `Accept-Version: 1`) or query parameter (e.g. `?v=1`)
 - [ ] Authentication endpoints are also dummy, refine with your flow or with your SSO service.
 - [ ] Refine other security, e.g. based on [OWASP REST recommendations](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
-- [ ] Error handling is based on standard HTTP error codes and furthermore on custom error codes defined as examples in status 400 response. Find more in `components/responses.yaml`.
+- [ ] Error handling is based on standard HTTP error codes and furthermore on custom error codes defined as examples in the `default` response. Find more in `components/responses.yaml`.
 - [ ] Refine naming conventions (URIs, custom headers, parameters).
 - [ ] Check response formatting like ISO 8601 for date-time, type and structure of unique ids etc.
 - [ ] Collection handling, pagination, filtering. Using named URIs for frequent queries.
-- [ ] Details of localization handling (currently `Accept-Language` header is set to every endpoint).
-- [ ] Request/response logging (e.g. headers for session, correlation).
-- [ ] Caching with **expiration model** (`Cache-control` and/or `Expires` headers) or **time based validation model** (`Last-Modified` header on server and `If-Modified-Since` header on client side) or **content based validation model** (`ETag` header from server and `If-None-Match` in client request).
+- [ ] Details of localization handling (currently most endpoints require an `Accept-Language` header).
 - [ ] Media management, proxy service etc.
 - [ ] Add the endpoints you need and remove the ones you don't.
 
